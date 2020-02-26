@@ -33,3 +33,17 @@ path | returns
 `/geomash/geonames/:id` | Comprehensive data for [GeoNames](https://www.geonames.org/) vocabulary terms, including preferred label, coordinates, bounding box, and parent hierarchy.
 `/geomash/parse?term=:term` | Parses strings passed in the `term` param and returns structured geographic data, including TGN and GeoNames ids.
 `/geomash/state_town_lookup?state_key=MA&term=:term` | When a valid Massachusetts city name (`term`) is passed, returns the corresponding TGN id.
+
+## Get label for id
+QA Server provides a central endpoint for most vocabularies used by BPLDC to retrieve the label for a term if the  id from the source authority is passed. In some cases, these can either be retrieved from the [LD4L-Labs cache] or directly from the vocabulary host itself.
+
+(_Further testing needed on which source is faster._)
+
+authority | URL pattern
+-------|-----------
+lcsh (direct) | `/authorities/show/linked_data/loc/subjects/:id`
+lcsh (LD4L cache) | `"/authorities/fetch/linked_data/locsubjects_ld4l_cache?uri=http%3A%2F%2Fid%2Eloc%2Egov%2Fauthorities%2Fsubjects%2F#{:id}"`
+naf (direct) | `/authorities/show/linked_data/loc/names/:id`
+naf (LD4L cache) | `"/authorities/fetch/linked_data/locnames_ld4l_cache?uri=http%3A%2F%2Fid%2Eloc%2Egov%2Fauthorities%2Fnames%2F#{:id}"`
+lcgft (direct) | `/authorities/show/linked_data/loc/genre/:id`
+lcgft (LD4L cache) | `"/authorities/fetch/linked_data/locgenres_ld4l_cache?uri=http%3A%2F%2Fid%2Eloc%2Egov%2Fauthorities%2FgenreForms%2F#{:id}"`
