@@ -1,2 +1,0 @@
-# BPLDC-related functionality
-
