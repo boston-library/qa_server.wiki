@@ -1,4 +1,3 @@
-# Get label for vocabulary id
 QA Server provides a central endpoint for most vocabularies used by BPLDC to retrieve the label for a term if the  id from the source authority is passed. In some cases, these can either be retrieved from the [LD4L-Labs cache](http://services.ld4l.org/ld4l_services/index.jsp) or directly from the vocabulary host itself.
 
 (_Further testing needed on which source is faster._)
