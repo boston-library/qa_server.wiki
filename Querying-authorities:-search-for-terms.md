@@ -3,6 +3,35 @@ QA Server provides a central endpoint for most vocabularies used by BPLDC to sea
 (_Further testing needed on which source is faster._)
 (_Further testing needed on search behavior for LC direct vs. LD4L cache, in terms of passing partial keyword searches._)
 
+For AAT, GeoNames, TGN, and the LD4L cache of LoC authorities, the data returned looks like:
+```json
+[
+  {
+    "uri":"http://vocab.getty.edu/ulan/500308857",
+    "id":"500308857",
+    "label":"University of Washington"
+  },
+  {
+    "uri":"http://vocab.getty.edu/ulan/500024881",
+    "id":"500024881",
+    "label":"Blanchard, Washington"
+  }
+]
+```
+
+For LoC direct authorities, the data returned looks like:
+```json
+[
+  {
+    "id":"info:lc/vocabulary/iso639-2/eng",
+    "label":"English"},
+  {
+    "id":"info:lc/vocabulary/iso639-2/enm",
+    "label":"English, Middle (1100-1500)"
+  }
+]
+```
+
 ### AAT
 source | URL pattern
 -------|-----------
