@@ -1,4 +1,3 @@
-# Geomash API
 The endpoints below return data supplied by [Geomash](https://github.com/samvera-labs/geomash/), a geographic parsing library. Rather than requiring this gem in multiple projects, we can use this API to supply structured geographic data to BPLDC applications on-demand without the need to maintain an additional dependency.
 
 path | returns
