@@ -2,6 +2,17 @@ QA Server provides a central endpoint for most vocabularies used by BPLDC to ret
 
 (_Further testing needed on which source is faster._)
 
+In all cases (except `LCTGM`, see below), this will return:
+```json
+{
+  "uri":"http://id.loc.gov/authorities/names/n2011184651",
+  "id":"n 2011184651",
+  "label":[
+    "United States. Veterans Administration. Central Office. Office of Dentistry"
+  ]
+}
+```
+
 ### AAT
 source | URL pattern
 -------|-----------
@@ -31,6 +42,23 @@ source | URL pattern
 -------|-----------
 direct | `/authorities/show/linked_data/loc/subjects/:id`
 LD4L cache | `"/authorities/fetch/linked_data/locsubjects_ld4l_cache?uri=http%3A%2F%2Fid%2Eloc%2Egov%2Fauthorities%2Fsubjects%2F#{:id}"`
+
+### LCTGM
+This one is different due to the fact that Questioning Authority [does not support](https://github.com/samvera/questioning_authority/wiki/Connecting-to-Library-of-Congress-%28LOC%29#accessing-via-qa) fetching term data by id for LoC _vocabularies_ (data sources with `id.loc.gov/vocabulary` URLs as opposed to `id.loc.gov/authority`). This is not a simple QA config issue, but rather also a problem with how LoC returns data in N3 format for vocabulary terms.
+
+source | URL pattern
+-------|-----------
+direct | `"/authorities/search/loc/graphicMaterials?q=#{:id}"`
+
+Example of data returned:
+```json
+[
+  {
+    "id":"info:lc/vocabulary/graphicMaterials/tgm007721",
+    "label":"Photographs"
+  }
+]
+```
 
 ### NAF
 source | URL pattern
