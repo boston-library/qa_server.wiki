@@ -35,7 +35,7 @@ For LoC direct authorities, the data returned looks like:
 ### AAT
 source | URL pattern
 -------|-----------
-LD4L cache | `"/authorities/search/linked_data/getty_aat_ld4l_cache?maxRecords=5q=#{:search_string}"`
+LD4L cache | `"/authorities/search/linked_data/getty_aat_ld4l_cache?maxRecords=5&q=#{:search_string}"`
 
 ### GeoNames
 source | URL pattern
